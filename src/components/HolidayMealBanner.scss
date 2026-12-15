@@ -29,7 +29,9 @@ $holiday-red-bright: #c1121f;
   );
 }
 
-.holiday-meal-banner {
+// Doubled selector: in the production build FlashSalePopup.css can load AFTER this file,
+// so these rules must out-rank the base `.flash-sale-banner` block, not just follow it.
+.flash-sale-banner.holiday-meal-banner {
   background: linear-gradient(
     90deg,
     $holiday-green 0%,
