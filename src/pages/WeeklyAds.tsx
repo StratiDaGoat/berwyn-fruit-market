@@ -88,7 +88,9 @@ export const WeeklyAds: React.FC = () => {
 
   const handleDownload = async () => {
     const filename =
-      adWeek === 1209
+      adWeek === 1216
+        ? 'weekly-specials-dec-16.pdf'
+        : adWeek === 1209
         ? 'weekly-specials-dec-9.pdf'
         : adWeek === 1202
         ? 'weekly-specials-dec-2.pdf'

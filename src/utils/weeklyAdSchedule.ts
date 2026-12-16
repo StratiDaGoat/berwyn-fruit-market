@@ -26,6 +26,7 @@
  * Nov 18 weekly ad goes live Tue Nov 17, 2026 at 22:00 America/Chicago.
  * Dec 2 weekly ad goes live Tue Dec 1, 2026 at 22:00 America/Chicago.
  * Dec 9 weekly ad goes live Tue Dec 8, 2026 at 22:00 America/Chicago.
+ * Dec 16 weekly ad goes live Tue Dec 15, 2026 at 22:00 America/Chicago.
  */
 
 const CHICAGO = 'America/Chicago';
@@ -62,6 +63,7 @@ const NOV_11_GO_LIVE = { y: 2026, m: 11, d: 10 } as const;
 const NOV_18_GO_LIVE = { y: 2026, m: 11, d: 17 } as const;
 const DEC_2_GO_LIVE = { y: 2026, m: 12, d: 1 } as const;
 const DEC_9_GO_LIVE = { y: 2026, m: 12, d: 8 } as const;
+const DEC_16_GO_LIVE = { y: 2026, m: 12, d: 15 } as const;
 
 function chicagoParts(ms: number) {
   return new Intl.DateTimeFormat('en-US', {
@@ -366,9 +368,18 @@ const DEC_9_AD_GO_LIVE_MS = utcMsAtChicagoWallClock(
   0
 );
 
-export type WeeklyAdWeekKey = 422 | 429 | 506 | 513 | 520 | 527 | 603 | 610 | 617 | 624 | 701 | 708 | 715 | 722 | 729 | 805 | 812 | 819 | 826 | 902 | 910 | 916 | 923 | 930 | 1007 | 1014 | 1021 | 1028 | 1104 | 1111 | 1118 | 1202 | 1209;
+const DEC_16_AD_GO_LIVE_MS = utcMsAtChicagoWallClock(
+  DEC_16_GO_LIVE.y,
+  DEC_16_GO_LIVE.m,
+  DEC_16_GO_LIVE.d,
+  22,
+  0
+);
+
+export type WeeklyAdWeekKey = 422 | 429 | 506 | 513 | 520 | 527 | 603 | 610 | 617 | 624 | 701 | 708 | 715 | 722 | 729 | 805 | 812 | 819 | 826 | 902 | 910 | 916 | 923 | 930 | 1007 | 1014 | 1021 | 1028 | 1104 | 1111 | 1118 | 1202 | 1209 | 1216;
 
 export function getCurrentWeeklyAdWeek(): WeeklyAdWeekKey {
+  if (Date.now() >= DEC_16_AD_GO_LIVE_MS) return 1216;
   if (Date.now() >= DEC_9_AD_GO_LIVE_MS) return 1209;
   if (Date.now() >= DEC_2_AD_GO_LIVE_MS) return 1202;
   if (Date.now() >= NOV_18_AD_GO_LIVE_MS) return 1118;
@@ -634,6 +645,13 @@ export const WEEKLY_AD_ASSETS = {
     images: [
       '/weekly-ad-dec9-first-page.webp',
       '/weekly-ad-dec9-second-page.webp',
+    ],
+  },
+  1216: {
+    pdf: '/weekly-ad-dec16.pdf',
+    images: [
+      '/weekly-ad-dec16-first-page.webp',
+      '/weekly-ad-dec16-second-page.webp',
     ],
   },
 } as const;
